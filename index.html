@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081322">
+<meta name="description" content="Echo Step — The City That Remembers. Record your movement, replay your echo, and solve the sky-city puzzle.">
+<title>Echo Step — The City That Remembers</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#14253a;--line:rgba(190,220,255,.13);--text:#edf6ff;--muted:#9cb0c9;--gold:#ffc96b;--cyan:#67e5ee;--mint:#83f0c1;--danger:#ff8d9b;--shadow:0 18px 54px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(1100px 600px at 50% -10%,#193354 0%,#0a1728 55%,#050c16 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior:none}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.app{width:min(1180px,100%);margin:0 auto;padding:14px clamp(12px,3vw,28px) 18px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffe09a,#d88a39 54%,#6e3b29);box-shadow:0 8px 26px rgba(233,164,72,.23),inset 0 1px 1px rgba(255,255,255,.65);display:grid;place-items:center;flex:none}.logo svg{width:26px;height:26px}.brand h1{font-size:clamp(17px,3vw,22px);letter-spacing:.12em;margin:0;font-weight:900;line-height:1.1}.brand p{margin:4px 0 0;font-size:10px;letter-spacing:.2em;color:#9cb0c9;font-weight:800}.top-right{display:flex;align-items:center;gap:8px}.chip{border:1px solid var(--line);background:rgba(16,30,49,.76);padding:8px 11px;border-radius:999px;color:#c3d7eb;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap}.chip b{color:var(--mint)}.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:rgba(16,30,49,.84);border-radius:13px;display:grid;place-items:center;color:#cfe4f7;font-size:16px}.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:10px}.hud-card{min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,37,58,.92),rgba(11,24,40,.94));border-radius:15px;padding:10px 13px;box-shadow:0 8px 20px rgba(0,0,0,.13)}.hud-label{font-size:9px;letter-spacing:.17em;font-weight:900;color:#8fa8c3}.hud-value{font-size:15px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hud-value small{font-size:10px;color:#93abc4;font-weight:700}.stage-wrap{position:relative;overflow:hidden;border:1px solid rgba(160,204,241,.22);border-radius:22px;background:#081525;box-shadow:var(--shadow);isolation:isolate}.stage-topline{position:absolute;z-index:3;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}.stage-tag{background:rgba(7,17,31,.72);backdrop-filter:blur(10px);border:1px solid rgba(180,220,255,.13);border-radius:999px;padding:7px 10px;color:#bed2e6;font-size:9px;letter-spacing:.15em;font-weight:900}.stage-tag strong{color:var(--gold)}#gameMount{width:100%;height:clamp(360px,58vh,570px);min-height:360px;touch-action:none}#gameMount canvas{display:block;width:100%!important;height:100%!important;touch-action:none}.bottom-controls{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:10px 13px max(13px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;background:linear-gradient(0deg,rgba(5,12,22,.86),rgba(5,12,22,0));gap:10px}.stick-wrap,.actions{pointer-events:auto}.stick-wrap{width:124px;height:124px;display:grid;place-items:center;flex:none}.stick-base{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(80,125,170,.34),rgba(10,25,43,.82) 68%);border:1px solid rgba(174,216,255,.26);box-shadow:inset 0 0 24px rgba(110,175,226,.1),0 8px 30px rgba(0,0,0,.3);position:relative;touch-action:none}.stick-base:before,.stick-base:after{content:"";position:absolute;background:rgba(174,216,255,.12)}.stick-base:before{width:1px;height:68%;left:50%;top:16%}.stick-base:after{height:1px;width:68%;top:50%;left:16%}.stick-knob{position:absolute;width:48px;height:48px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#8debf2,#317d9a);border:2px solid rgba(231,255,255,.65);box-shadow:0 5px 20px rgba(44,195,214,.3),inset 0 2px 5px rgba(255,255,255,.55)}.stick-caption{position:absolute;bottom:-18px;left:0;right:0;text-align:center;color:#91a9c3;font-size:8px;letter-spacing:.17em;font-weight:900}.actions{display:flex;align-items:flex-end;gap:9px}.action-btn{min-width:112px;height:54px;padding:0 14px;border-radius:15px;background:linear-gradient(145deg,#ffdf9f,#d58d42);color:#38210e;font-weight:1000;font-size:11px;letter-spacing:.07em;box-shadow:0 8px 22px rgba(219,153,68,.28),inset 0 1px 1px rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;gap:8px}.action-btn .action-icon{font-size:17px}.action-btn.secondary{min-width:52px;width:52px;padding:0;background:rgba(14,31,50,.9);color:#d9eaff;border:1px solid rgba(187,218,249,.2);box-shadow:none;font-size:17px}.action-btn:disabled{opacity:.42;filter:grayscale(.5)}.under-stage{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 3px 0}.objective{display:flex;align-items:center;gap:9px;min-width:0}.objective-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(131,240,193,.6);flex:none}.objective strong{font-size:12px}.objective span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.key-hints{color:#8199b4;font-size:10px;text-align:right}.key{display:inline-block;border:1px solid rgba(164,197,229,.24);border-radius:5px;padding:2px 5px;background:rgba(16,31,49,.8);color:#c8dbed;font-weight:800;margin:0 2px}.lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:12px}.info-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(17,33,53,.86),rgba(10,22,37,.86));padding:13px 15px}.info-title{color:#9bb2ca;font-size:9px;letter-spacing:.17em;font-weight:900;margin-bottom:7px}.info-body{font-size:12px;line-height:1.55;color:#d5e5f4}.progress-row{display:flex;align-items:center;gap:7px;margin-top:9px}.progress-track{height:5px;border-radius:8px;background:#233750;flex:1;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#55cfdc,#a1f4d2);border-radius:8px;transition:width .2s}.progress-label{font-size:10px;color:#9db3c9;font-weight:800}.overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:18px;background:rgba(4,11,20,.58);backdrop-filter:blur(8px)}.modal{width:min(430px,100%);border:1px solid rgba(193,222,249,.2);border-radius:23px;padding:22px;background:linear-gradient(150deg,rgba(23,42,65,.98),rgba(8,20,35,.98));box-shadow:0 24px 80px rgba(0,0,0,.5);text-align:center}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:.22em;font-weight:1000}.modal h2{font-size:clamp(24px,6vw,34px);margin:9px 0 7px;letter-spacing:.06em}.modal p{color:#afc2d7;font-size:12px;line-height:1.65;margin:0 auto 16px;max-width:340px}.primary{height:48px;padding:0 22px;border-radius:14px;background:linear-gradient(145deg,#ffe0a0,#d99045);color:#3a240e;font-weight:1000;letter-spacing:.1em;box-shadow:0 8px 24px rgba(222,151,65,.25)}.ghost{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfe1f4;font-weight:800;font-size:11px}.modal-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tutorial-steps{display:grid;gap:7px;text-align:left;margin:14px 0 18px}.tutorial-step{display:flex;gap:9px;align-items:flex-start;color:#c4d5e6;font-size:11px;line-height:1.5}.step-n{width:21px;height:21px;border-radius:7px;background:rgba(103,229,238,.13);color:var(--cyan);display:grid;place-items:center;font-size:10px;font-weight:900;flex:none}.toast{position:absolute;z-index:7;left:50%;top:54px;transform:translate(-50%,-8px);background:rgba(7,20,34,.92);border:1px solid rgba(141,208,242,.22);border-radius:999px;padding:9px 14px;font-size:11px;font-weight:800;color:#e6f5ff;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}.toast.show{opacity:1;transform:translate(-50%,0)}.footer-note{text-align:center;color:#69839e;font-size:9px;letter-spacing:.08em;padding:14px 0 2px}.hide{display:none!important}
+@media(max-width:640px){.app{padding:10px 10px 15px}.topbar{margin-bottom:9px}.logo{width:38px;height:38px}.brand p{font-size:8px}.chip{font-size:9px;padding:7px 8px}.hud{gap:6px;margin-bottom:7px}.hud-card{padding:8px 9px;border-radius:12px}.hud-label{font-size:8px}.hud-value{font-size:13px}#gameMount{height:clamp(390px,59vh,540px);min-height:390px}.stage-wrap{border-radius:18px}.stage-topline{top:9px;left:9px;right:9px}.stage-tag{font-size:8px;padding:6px 8px}.stick-wrap{width:100px;height:105px}.stick-base{width:91px;height:91px}.stick-knob{width:41px;height:41px}.actions{gap:6px}.action-btn{min-width:102px;height:49px;font-size:10px;padding:0 10px}.action-btn.secondary{width:46px;min-width:46px;height:46px}.bottom-controls{padding-left:7px;padding-right:7px}.under-stage{align-items:flex-start}.key-hints{display:none}.lower-grid{grid-template-columns:1fr;gap:7px;margin-top:8px}.info-panel{padding:10px 12px}.info-body{font-size:11px}.footer-note{font-size:8px}}
+@media(max-width:365px){.stick-wrap{width:86px}.stick-base{width:80px;height:80px}.action-btn{min-width:92px}.hud-card{padding:7px}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 24V12.8L16 6l9 6.8V24" stroke="#553317" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 24v-7h8v7" stroke="#553317" stroke-width="2.5"/><path d="M16 2v7m-3.5-3.5L16 9l3.5-3.5" stroke="#fff5d8" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+      <div><h1>ECHO STEP</h1><p>THE CITY THAT REMEMBERS</p></div>
+    </div>
+    <div class="top-right"><div class="chip">ACT I <b>•</b> SKYWARD CITY</div><button class="icon-btn" id="helpBtn" aria-label="How to play">?</button></div>
+  </header>
+  <section class="hud" aria-label="Game status">
+    <div class="hud-card"><div class="hud-label">LEVEL</div><div class="hud-value">01 <small>/ FIRST ECHO</small></div></div>
+    <div class="hud-card"><div class="hud-label">MEMORY SHARDS</div><div class="hud-value" id="shardHud">0 <small>/ 3</small></div></div>
+    <div class="hud-card"><div class="hud-label">PERFORMANCE</div><div class="hud-value" id="fpsHud">-- <small>FPS</small></div></div>
+  </section>
+  <main>
+    <section class="stage-wrap" id="stageWrap" aria-label="Echo Step game area">
+      <div class="stage-topline"><div class="stage-tag">PUZZLE <strong>01</strong> &nbsp;·&nbsp; THE TWIN SEALS</div><div class="stage-tag" id="stateTag">ECHO <strong>READY</strong></div></div>
+      <div id="gameMount"></div>
+      <div class="toast" id="toast"></div>
+      <div class="bottom-controls" id="touchControls">
+        <div class="stick-wrap"><div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div><div class="stick-caption">MOVE</div></div></div>
+        <div class="actions">
+          <button class="action-btn" id="echoBtn"><span class="action-icon">◉</span><span id="echoBtnText">RECORD ECHO</span></button>
+          <button class="action-btn secondary" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+        </div>
+      </div>
+      <div class="overlay" id="startOverlay">
+        <div class="modal">
+          <div class="eyebrow">A SMALL CITY. A BIG MEMORY.</div>
+          <h2>YOUR PAST<br>IS YOUR KEY.</h2>
+          <p>Record a path with your little explorer. Replay it as an Echo, then work together to unlock the Sky Gate.</p>
+          <div class="tutorial-steps">
+            <div class="tutorial-step"><span class="step-n">1</span><span>Tap <b>RECORD ECHO</b> and move to the left seal.</span></div>
+            <div class="tutorial-step"><span class="step-n">2</span><span>Seal the recording. Your Echo repeats the route.</span></div>
+            <div class="tutorial-step"><span class="step-n">3</span><span>While the Echo holds the left seal, stand on the right seal.</span></div>
+          </div>
+          <button class="primary" id="playBtn">ENTER SKYWARD CITY&nbsp; →</button>
+        </div>
+      </div>
+      <div class="overlay hide" id="pauseOverlay">
+        <div class="modal"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><p>Your Echo is waiting. Pick up where you left off.</p><div class="modal-actions"><button class="primary" id="resumeBtn">RESUME</button><button class="ghost" id="restartBtn">RESET PUZZLE</button></div></div>
+      </div>
+      <div class="overlay hide" id="winOverlay">
+        <div class="modal"><div class="eyebrow">MEMORY RESTORED</div><h2>GATE OPEN.</h2><p>You and your Echo solved the first memory. The city remembers you now.</p><div class="modal-actions"><button class="primary" id="playAgainBtn">PLAY AGAIN</button><button class="ghost" id="closeWinBtn">KEEP EXPLORING</button></div></div>
+      </div>
+      <div class="overlay hide" id="helpOverlay">
+        <div class="modal"><div class="eyebrow">HOW TO PLAY</div><h2>MAKE AN ECHO</h2><p>Use the on-screen pad or WASD / arrow keys to move. Your movement is recorded while Record is active.</p><div class="tutorial-steps"><div class="tutorial-step"><span class="step-n">A</span><span>Reach the <b>LEFT SEAL</b> while recording.</span></div><div class="tutorial-step"><span class="step-n">B</span><span>Tap <b>SEAL &amp; REPLAY</b>. The Echo walks your recorded route.</span></div><div class="tutorial-step"><span class="step-n">C</span><span>Reach the <b>RIGHT SEAL</b>. Both seals open the gate.</span></div><div class="tutorial-step"><span class="step-n">D</span><span>Move to the gate and collect the memory core.</span></div></div><div class="modal-actions"><button class="primary" id="closeHelpBtn">GOT IT</button></div></div>
+      </div>
+    </section>
+    <div class="under-stage">
+      <div class="objective"><span class="objective-dot"></span><div><strong id="objectiveTitle">Find the LEFT SEAL</strong><span id="objectiveText">Record your route to the glowing seal.</span></div></div>
+      <div class="key-hints"><span class="key">WASD</span> / <span class="key">↑↓←→</span> move &nbsp; <span class="key">R</span> record &nbsp; <span class="key">E</span> replay</div>
+    </div>
+    <div class="lower-grid">
+      <div class="info-panel"><div class="info-title">ECHO MEMORY</div><div class="info-body" id="memoryText">No path recorded yet. Your Echo can repeat your movement exactly.</div><div class="progress-row"><div class="progress-track"><div class="progress-fill" id="memoryProgress"></div></div><div class="progress-label" id="memoryLabel">0s / 8s</div></div></div>
+      <div class="info-panel"><div class="info-title">CITY JOURNAL</div><div class="info-body" id="journalText">A quiet gate waits above the clouds. Two seals, one memory. The city is listening.</div></div>
+    </div>
+  </main>
+  <div class="footer-note">ECHO STEP · FIRST PLAYABLE BUILD · PROGRESS SAVES ON THIS DEVICE</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const ui = {
+    start:$('startOverlay'), pause:$('pauseOverlay'), win:$('winOverlay'), help:$('helpOverlay'),
+    play:$('playBtn'), echo:$('echoBtn'), echoText:$('echoBtnText'), pauseBtn:$('pauseBtn'),
+    resume:$('resumeBtn'), restart:$('restartBtn'), playAgain:$('playAgainBtn'), closeWin:$('closeWinBtn'),
+    helpBtn:$('helpBtn'), closeHelp:$('closeHelpBtn'), fps:$('fpsHud'), shards:$('shardHud'), state:$('stateTag'),
+    objectiveTitle:$('objectiveTitle'), objectiveText:$('objectiveText'), memoryText:$('memoryText'),
+    memoryProgress:$('memoryProgress'), memoryLabel:$('memoryLabel'), journal:$('journalText'), toast:$('toast'),
+    stickBase:$('stickBase'), stickKnob:$('stickKnob')
+  };
+  const SAVE_KEY = 'echo-step-save-v1';
+  let game = null, sceneRef = null, toastTimer = 0;
+  const showToast = (message) => { ui.toast.textContent = message; ui.toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>ui.toast.classList.remove('show'),1900); };
+  function setOverlay(name, show) { const el=ui[name]; if(el) el.classList.toggle('hide',!show); }
+  function setObjective(title, text) { ui.objectiveTitle.textContent=title; ui.objectiveText.textContent=text; }
+  function updateEchoUI(mode, seconds=0) {
+    const labels={ready:'ECHO READY',recording:'● RECORDING',sealed:'SEAL & REPLAY',playing:'ECHO REPLAYING',done:'ECHO LOCKED'};
+    ui.state.innerHTML = 'ECHO <strong>'+ (labels[mode]||'READY') +'</strong>';
+    if(mode==='recording') ui.echoText.textContent='SEAL RECORDING';
+    else if(mode==='sealed' || mode==='ready') ui.echoText.textContent=mode==='sealed'?'REPLAY ECHO':'RECORD ECHO';
+    else if(mode==='playing') ui.echoText.textContent='ECHO MOVING';
+    else ui.echoText.textContent='ECHO COMPLETE';
+    ui.echo.disabled = mode==='playing' || mode==='done';
+    ui.memoryLabel.textContent = Math.min(8,seconds).toFixed(1)+'s / 8s';
+    ui.memoryProgress.style.width=(Math.min(8,seconds)/8*100)+'%';
+  }
+  function saveProgress(shards) {
+    try { const old=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'); localStorage.setItem(SAVE_KEY,JSON.stringify({bestShards:Math.max(old.bestShards||0,shards),completed:true,updated:Date.now()})); } catch(e){}
+  }
+  function distance(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
+
+  class EchoScene extends Phaser.Scene {
+    constructor(){ super({key:'EchoScene'}); this.world={w:9,h:9}; this.player={x:4,z:7.8}; this.spawn={x:4,z:7.8}; this.echo={x:4,z:7.8}; this.switchA={x:1.4,z:2.2}; this.switchB={x:7.2,z:2.2}; this.exit={x:4,z:0.15}; this.path=[]; this.echoIndex=0; this.echoElapsed=0; this.recording=false; this.echoPlaying=false; this.echoDone=false; this.recordElapsed=0; this.recordAccumulator=0; this.doorOpen=false; this.won=false; this.paused=false; this.shards=[]; this.shardCount=0; this.inputVector={x:0,y:0}; this.keys=null; this.lowQuality=false; this.fpsAvg=60; this.fpsSample=0; this.fpsTime=0; this.elapsed=0; this.tick=0; }
+    create(){
+      this.staticG=this.add.graphics(); this.dynamicG=this.add.graphics(); this.fxG=this.add.graphics();
+      this.stars=Array.from({length:76},(_,i)=>({x:((i*137.5)%997)/997,y:((i*83.7+13)%997)/997,r:.5+(i%4)*.35,a:.24+(i%5)*.08}));
+      this.keys=this.input.keyboard?this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,R,E,SPACE,ESC'):null;
+      this.makeShards(); this.drawStatic(); this.scale.on('resize',this.onResize,this);
+      sceneRef=this; this.publish('ready'); this.events.once('shutdown',()=>{sceneRef=null;});
+      this.onResize({width:this.scale.width,height:this.scale.height});
+    }
+    onResize(size){ this.W=size.width||this.scale.width; this.H=size.height||this.scale.height; this.tw=Math.min((this.W-34)/9,(this.H-58)/(9*.52)); this.tw=Math.max(18,Math.min(this.tw,72)); this.th=this.tw*.52; this.ox=this.W/2; this.oy=(this.H-9*this.th)/2+3; this.drawStatic(); }
+    project(x,z){return {x:this.ox+(x-z)*this.tw/2,y:this.oy+(x+z)*this.th/2};}
+    corners(x,z){const p=this.project(x,z);return [{x:p.x,y:p.y-this.th/2},{x:p.x+this.tw/2,y:p.y},{x:p.x,y:p.y+this.th/2},{x:p.x-this.tw/2,y:p.y}];}
+    poly(g,pts,color,alpha=1,line=0,lineColor=0xffffff,lineAlpha=.2){g.fillStyle(color,alpha);g.fillPoints(pts.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true);if(line){g.lineStyle(line,lineColor,lineAlpha);g.strokePoints(pts.map(p=>new Phaser.Math.Vector2(p.x,p.y)),true);}}
+    drawDiamond(g,x,z,color,stroke=0x6d89a3,alpha=.36){this.poly(g,this.corners(x,z),color,1,1,stroke,alpha);}
+    makeShards(){this.shards=[{x:1.2,z:5.4,got:false},{x:7.7,z:5.9,got:false},{x:4.7,z:3.9,got:false}];}
+    drawStatic(){
+      if(!this.staticG||!this.W)return;const g=this.staticG;g.clear();
+      g.fillStyle(0x071426,1);g.fillRect(0,0,this.W,this.H);
+      g.fillStyle(0x173552,.2);g.fillCircle(this.W*.18,this.H*.18,Math.min(this.W,this.H)*.32);
+      g.fillStyle(0x5c3977,.10);g.fillCircle(this.W*.84,this.H*.12,Math.min(this.W,this.H)*.25);
+      for(const s of this.stars){g.fillStyle(0xb9dfff,s.a);g.fillCircle(s.x*this.W,s.y*this.H,s.r);}
+      // Distant floating silhouettes.
+      for(let i=0;i<4;i++){const x=this.W*(.12+i*.25), y=this.H*(.22+(i%2)*.12), w=this.tw*(1.4+(i%3)*.6);g.fillStyle(0x172c45,.65);g.fillEllipse(x,y,w*1.8,w*.48);g.fillStyle(0x284663,.55);g.fillTriangle(x-w*.34,y,x+w*.32,y,x,y+w*.55);g.fillStyle(0x6b9b9e,.35);g.fillCircle(x-w*.2,y-3,2);}
+      // Main floating island lower strata.
+      const island=[this.project(-.5,-.5),this.project(8.5,-.5),this.project(8.5,8.5),this.project(-.5,8.5)];
+      const lower=island.map(p=>({x:p.x,y:p.y+17}));this.poly(g,lower,0x101e31,1,2,0x496079,.5);
+      const side1=[island[1],island[2],{x:island[2].x,y:island[2].y+17},{x:island[1].x,y:island[1].y+17}];this.poly(g,side1,0x172a40,1,1,0x617b91,.35);
+      const side2=[island[2],island[3],{x:island[3].x,y:island[3].y+17},{x:island[2].x,y:island[2].y+17}];this.poly(g,side2,0x0c192a,1,1,0x4c687f,.3);
+      // Tile field.
+      for(let z=0;z<9;z++)for(let x=0;x<9;x++){
+        const shade=((x+z)%2===0)?0x233b54:0x1d334b;this.drawDiamond(g,x,z,shade,0x67859d,.30);
+        if((x*3+z*7)%11===0){const p=this.project(x,z);g.lineStyle(1,0x9dbbce,.12);g.lineBetween(p.x-this.tw*.12,p.y,p.x+this.tw*.12,p.y);}
+      }
+      // Gold inlaid route hints.
+      const route=[{x:4,z:7},{x:3.5,z:6},{x:3,z:5},{x:2.5,z:4},{x:2,z:3},{x:1.4,z:2.2}];
+      g.lineStyle(2,0xd5ae71,.13);for(let i=0;i<route.length-1;i++){const a=this.project(route[i].x,route[i].z),b=this.project(route[i+1].x,route[i+1].z);g.lineBetween(a.x,a.y,a.x+(b.x-a.x),a.y+(b.y-a.y));}
+      // Decorative columns around the platform, not blocking the route.
+      [[0,1],[8,1],[0,8],[8,8]].forEach(([x,z],i)=>{const p=this.project(x,z);g.fillStyle(0x0a1728,.55);g.fillEllipse(p.x,p.y+7,this.tw*.40,this.th*.34);g.fillStyle(0x526c86,1);g.fillRoundedRect(p.x-5,p.y-25,10,25,3);g.fillStyle(0xa5c6da,.65);g.fillRect(p.x-7,p.y-27,14,4);g.fillStyle(0x68d9df,.35);g.fillCircle(p.x,p.y-30,3);});
+      // Far horizon glow and subtle bottom vignette.
+      g.fillStyle(0x0a2035,.2);g.fillRect(0,this.H*.80,this.W,this.H*.2);
+    }
+    publish(mode){updateEchoUI(mode,this.recordElapsed);}
+    startRecording(){
+      if(this.paused||this.won)return;
+      if(this.recording){this.finishRecording();return;}
+      if(this.echoPlaying){showToast('Let the Echo finish its route first.');return;}
+      this.path=[{x:this.player.x,z:this.player.z,t:0}];this.recordElapsed=0;this.recordAccumulator=0;this.recordUiElapsed=0;this.recording=true;this.echoDone=false;this.echoPlaying=false;this.echo.x=this.player.x;this.echo.z=this.player.z;this.publish('recording');setObjective('Reach the LEFT SEAL','Keep recording while you move onto the cyan seal.');ui.memoryText.textContent='Recording your footsteps. Stop when the explorer reaches the LEFT SEAL.';showToast('Recording started — find the left seal.');
+    }
+    finishRecording(autoStop=false){
+      if(distance(this.player,this.switchA)>=.48){
+        if(autoStop){this.recording=false;this.path=[];this.recordElapsed=0;this.publish('ready');ui.memoryText.textContent='The 8-second recording limit was reached before the LEFT SEAL. Reset and try a more direct route.';showToast('Time limit reached — try a shorter route.');}
+        else{showToast('Stand on the LEFT SEAL before sealing your Echo.');ui.memoryText.textContent='Your recorded route must end on the glowing LEFT SEAL. Keep recording and move onto it.';}
+        return;
+      }
+      this.recording=false;
+      if(this.path.length<3||this.recordElapsed<.35){this.path=[];this.publish('ready');showToast('Move a little longer before sealing your Echo.');return;}
+      this.echoPlaying=true;this.echoDone=false;this.echoElapsed=0;this.echoIndex=0;this.echo.x=this.path[0].x;this.echo.z=this.path[0].z;this.publish('playing');ui.memoryText.textContent='Echo replaying your recorded route. Move to the RIGHT SEAL while it travels.';setObjective('Reach the RIGHT SEAL','Your Echo is repeating the path to the left seal.');ui.journal.textContent='A second set of footsteps now walks beside you. The left seal is waiting for its memory.';showToast('Echo released. Move to the right seal!');
+    }
+    resetPuzzle(){this.player={x:this.spawn.x,z:this.spawn.z};this.echo={x:this.spawn.x,z:this.spawn.z};this.path=[];this.echoIndex=0;this.echoElapsed=0;this.recordElapsed=0;this.recordAccumulator=0;this.recording=false;this.echoPlaying=false;this.echoDone=false;this.doorOpen=false;this.won=false;this.paused=false;this.shardCount=0;this.makeShards();this.publish('ready');this.updateObjective();setOverlay('pause',false);setOverlay('win',false);ui.shards.innerHTML='0 <small>/ 3</small>';showToast('Puzzle reset. Try a new route.');}
+    updateObjective(){if(this.doorOpen){setObjective('Reach the MEMORY GATE','Both seals are active. Walk to the glowing exit.');}else if(this.echoDone){setObjective('Stand on the RIGHT SEAL','Your Echo is holding the left seal. You are needed on the right.');}else if(this.echoPlaying){setObjective('Reach the RIGHT SEAL','Your Echo is replaying. Get to the other seal.');}else if(this.recording){setObjective('Reach the LEFT SEAL','Record your route to the glowing seal.');}else{setObjective('Find the LEFT SEAL','Record your route to the glowing seal.');}}
+    togglePause(force){if(this.won)return;this.paused=typeof force==='boolean'?force:!this.paused;setOverlay('pause',this.paused);if(this.paused){this.inputVector={x:0,y:0};this.setStick(0,0);}}
+    setStick(x,y){ui.stickKnob.style.left=(50+x*30)+'%';ui.stickKnob.style.top=(50+y*30)+'%';}
+    collectShards(){for(const s of this.shards){if(!s.got&&distance(this.player,s)<.42){s.got=true;this.shardCount++;ui.shards.innerHTML=this.shardCount+' <small>/ 3</small>';showToast('Memory shard collected ✦');ui.journal.textContent='A fragment of the city’s memory returns. Keep exploring.';}}}
+    checkPuzzle(){const aOn=distance(this.echo,this.switchA)<.48&&this.echoDone;const bOn=distance(this.player,this.switchB)<.48;
+      if(aOn&&bOn&&!this.doorOpen){this.doorOpen=true;this.publish('done');setObjective('Reach the MEMORY GATE','Both seals are active. Walk to the glowing exit.');ui.memoryText.textContent='Perfect harmony. Your Echo holds the LEFT SEAL while you hold the RIGHT SEAL.';ui.journal.textContent='The two seals hum together. The Sky Gate opens and a warm light spills onto the platform.';showToast('Both seals synchronized — GATE OPEN!');}
+      if(this.doorOpen&&!this.won&&distance(this.player,this.exit)<.58){this.won=true;this.paused=true;saveProgress(this.shardCount);setTimeout(()=>setOverlay('win',true),350);ui.journal.textContent='The memory core is yours. The city has remembered its first explorer.';}
+    }
+    update(time,delta){
+      const dt=Math.min(delta/1000,.05);this.elapsed+=dt;this.tick++;
+      this.fpsSample++;this.fpsTime+=delta;if(this.fpsTime>=1000){const instant=this.fpsSample*1000/this.fpsTime;this.fpsAvg=this.fpsAvg*.55+instant*.45;this.lowQuality=this.fpsAvg<34;ui.fps.innerHTML=Math.round(this.fpsAvg)+' <small>FPS</small>';this.fpsSample=0;this.fpsTime=0;}
+      if(this.paused||this.won)return;
+      let sx=this.inputVector.x,sy=this.inputVector.y;
+      if(this.keys){let kx=0,ky=0;if(this.keys.A.isDown||this.keys.LEFT.isDown)kx--;if(this.keys.D.isDown||this.keys.RIGHT.isDown)kx++;if(this.keys.W.isDown||this.keys.UP.isDown)ky--;if(this.keys.S.isDown||this.keys.DOWN.isDown)ky++;if(kx||ky){const m=Math.hypot(kx,ky)||1;sx=kx/m;sy=ky/m;}}
+      const mag=Math.hypot(sx,sy);if(mag>.08){const nx=sx/(mag||1),ny=sy/(mag||1);const vx=(nx+ny)*.70710678,vz=(ny-nx)*.70710678;const speed=2.55;this.player.x=Phaser.Math.Clamp(this.player.x+vx*speed*dt,.15,8.85);this.player.z=Phaser.Math.Clamp(this.player.z+vz*speed*dt,.15,8.85);}
+      if(this.recording){this.recordElapsed+=dt;this.recordAccumulator+=dt;if(this.recordAccumulator>=.065){this.recordAccumulator=0;this.path.push({x:this.player.x,z:this.player.z,t:this.recordElapsed});}if(this.recordElapsed>=8){this.finishRecording(true);}else if(this.recordElapsed-this.recordUiElapsed>=.12){this.recordUiElapsed=this.recordElapsed;this.publish('recording');}}
+      if(this.echoPlaying&&this.path.length){this.echoElapsed+=dt*.82;while(this.echoIndex<this.path.length-2&&this.path[this.echoIndex+1].t<this.echoElapsed)this.echoIndex++;const a=this.path[this.echoIndex],b=this.path[Math.min(this.echoIndex+1,this.path.length-1)];const span=Math.max(.001,b.t-a.t),t=Phaser.Math.Clamp((this.echoElapsed-a.t)/span,0,1);this.echo.x=Phaser.Math.Linear(a.x,b.x,t);this.echo.z=Phaser.Math.Linear(a.z,b.z,t);if(this.echoElapsed>=this.path[this.path.length-1].t){this.echo.x=this.path[this.path.length-1].x;this.echo.z=this.path[this.path.length-1].z;this.echoPlaying=false;this.echoDone=true;this.publish('done');this.updateObjective();showToast('Echo reached its memory point.');}}
+      this.collectShards();this.checkPuzzle();
+      if(this.recording&&distance(this.player,this.switchA)<.48){ui.memoryText.textContent='You found the LEFT SEAL. Tap SEAL RECORDING to send your Echo back along this path.';}
+      if(this.echoDone&&!this.doorOpen&&distance(this.echo,this.switchA)>.6){ui.memoryText.textContent='Your Echo ended away from the LEFT SEAL. Reset and record a route that ends on the glowing seal.';}
+      this.drawDynamic();
+    }
+    drawDynamic(){
+      const g=this.dynamicG,fx=this.dynamicG;g.clear();const pulse=(Math.sin(this.elapsed*3)+1)/2;
+      // Seal pads.
+      const drawSeal=(p,color,active)=>{const q=this.project(p.x,p.z);fx.fillStyle(color,active?.16:.08);fx.fillEllipse(q.x,q.y+2,this.tw*.82,this.th*.58);g.fillStyle(0x10263a,1);g.fillEllipse(q.x,q.y+2,this.tw*.54,this.th*.34);g.lineStyle(2,color,.45+pulse*.25);g.strokeEllipse(q.x,q.y+1,this.tw*.58,this.th*.38);g.fillStyle(color,active?.95:.56);g.fillCircle(q.x,q.y,3.5+pulse*1.2);g.fillStyle(0xdffcff,.7);g.fillCircle(q.x,q.y-1,1.4);};
+      drawSeal(this.switchA,0x62e6ed,this.echoDone&&distance(this.echo,this.switchA)<.5);drawSeal(this.switchB,0xffc76e,this.doorOpen||distance(this.player,this.switchB)<.48);
+      // Exit gate arch.
+      const door=this.project(this.exit.x,this.exit.z);fx.fillStyle(this.doorOpen?0xffd779:0x6ddce5,this.doorOpen?.19:.08);fx.fillEllipse(door.x,door.y+1,this.tw*.85,this.th*.55);
+      const dw=this.tw*.48,dh=this.th*2.4;g.lineStyle(4,this.doorOpen?0xffd079:0x79a9c5,.9);g.beginPath();g.moveTo(door.x-dw,door.y);g.lineTo(door.x-dw,door.y-dh*.72);g.lineTo(door.x-dw*.55,door.y-dh);g.lineTo(door.x+dw*.55,door.y-dh);g.lineTo(door.x+dw,door.y-dh*.72);g.lineTo(door.x+dw,door.y);g.strokePath();
+      if(!this.doorOpen){g.lineStyle(3,0x79a9c5,.5);g.lineBetween(door.x,door.y-dh*.85,door.x,door.y-3);g.lineBetween(door.x-dw*.45,door.y-dh*.72,door.x+dw*.45,door.y-dh*.72);}else{g.fillStyle(0xffe0a2,.8);g.fillCircle(door.x,door.y-dh*.65,4);}
+      // Floating memory shards.
+      this.shards.forEach((s,i)=>{if(s.got)return;const p=this.project(s.x,s.z),bob=Math.sin(this.elapsed*2.5+i*2)*3;fx.fillStyle(0x65e2e9,.17);fx.fillCircle(p.x,p.y-9+bob,10);g.fillStyle(0x8af5f0,1);g.fillTriangle(p.x,p.y-16+bob,p.x+5,p.y-8+bob,p.x,p.y-2+bob);g.fillTriangle(p.x,p.y-16+bob,p.x-5,p.y-8+bob,p.x,p.y-2+bob);g.fillStyle(0xdfffff,.8);g.fillCircle(p.x,p.y-10+bob,1.5);});
+      // Echo route trail.
+      if(this.path.length>1&&(this.echoPlaying||this.echoDone)){g.lineStyle(2,0x69e9f2,this.lowQuality?.25:.43);for(let i=1;i<this.path.length;i++){const a=this.project(this.path[i-1].x,this.path[i-1].z),b=this.project(this.path[i].x,this.path[i].z);g.lineBetween(a.x,a.y-2,b.x,b.y-2);}}
+      // Render Echo first, then player.
+      if(this.echoPlaying||this.echoDone)this.drawRobot(g,fx,this.echo,true);
+      this.drawRobot(g,fx,this.player,false);
+      // Small dust motes around the platform.
+      if(!this.lowQuality){for(let i=0;i<8;i++){const x=(i*97+this.elapsed*9)%this.W,y=(i*53+this.elapsed*13)%this.H;fx.fillStyle(0x9bd9ed,.12);fx.fillCircle(x,y,1.1);}}
+    }
+    drawRobot(g,fx,pos,isEcho){const p=this.project(pos.x,pos.z),bob=Math.sin(this.elapsed*5+(isEcho?1:0))*(this.inputVector.x||this.inputVector.y?1.2:0.65),x=p.x,y=p.y+bob;const body=isEcho?0x55dce9:0xf0b96d,outline=isEcho?0x9cffff:0xffe5aa;
+      fx.fillStyle(isEcho?0x52e4ee:0x000000,isEcho?.18:.23);fx.fillEllipse(x,y+7,this.tw*.48,this.th*.34);
+      if(isEcho&&!this.lowQuality){fx.fillStyle(0x51eaf2,.12);fx.fillCircle(x,y-14,19);}
+      g.fillStyle(isEcho?0x1c8193:0x81512c,1);g.fillRoundedRect(x-8,y-12,6,12,2);g.fillRoundedRect(x+2,y-12,6,12,2);
+      g.fillStyle(body,isEcho?.72:1);g.fillRoundedRect(x-10,y-25,20,18,5);g.lineStyle(1.5,outline,.9);g.strokeRoundedRect(x-10,y-25,20,18,5);
+      g.fillStyle(isEcho?0x164956:0x29394a,1);g.fillRoundedRect(x-12,y-42,24,19,6);g.lineStyle(1.5,outline,.9);g.strokeRoundedRect(x-12,y-42,24,19,6);
+      g.fillStyle(isEcho?0x9effff:0x78e8ef,1);g.fillRoundedRect(x-8,y-36,16,7,3);g.fillStyle(0xf0ffff,.95);g.fillCircle(x-4,y-32.5,1.2);g.fillCircle(x+4,y-32.5,1.2);
+      g.lineStyle(2,outline,.9);g.lineBetween(x,y-42,x,y-48);g.fillStyle(isEcho?0x8effff:0xffdb91,1);g.fillCircle(x,y-50,2.3);
+      g.fillStyle(isEcho?0x9cffff:0x6e3f24,1);g.fillRoundedRect(x-7,y-6,14,3,2);
+    }
+  }
+
+  function launchGame(){
+    if(!window.Phaser){$('gameMount').innerHTML='<div style="padding:30px;color:#fff;text-align:center">The game engine could not load. Please check your internet connection and refresh.</div>';return;}
+    game = new Phaser.Game({type:Phaser.AUTO,parent:'gameMount',width:960,height:540,backgroundColor:'#071426',resolution:Math.min(window.devicePixelRatio||1,1.5),render:{antialias:true,pixelArt:false,roundPixels:true,powerPreference:'high-performance'},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},fps:{target:60,forceSetTimeOut:false},scene:[EchoScene]});
+  }
+  const input={active:false,id:null,x:0,y:0};
+  function resetStick(){input.active=false;input.id=null;input.x=0;input.y=0;ui.stickKnob.style.left='50%';ui.stickKnob.style.top='50%';if(sceneRef)sceneRef.inputVector={x:0,y:0};}
+  function moveStick(e){const r=ui.stickBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.34,len=Math.hypot(dx,dy),m=Math.min(1,max/(len||1)),x=dx*m,y=dy*m;ui.stickKnob.style.left=(50+x/r.width*100)+'%';ui.stickKnob.style.top=(50+y/r.height*100)+'%';input.x=x/max;input.y=y/max;if(sceneRef)sceneRef.inputVector={x:input.x,y:input.y};}
+  ui.stickBase.addEventListener('pointerdown',e=>{e.preventDefault();input.active=true;input.id=e.pointerId;ui.stickBase.setPointerCapture(e.pointerId);moveStick(e);});
+  ui.stickBase.addEventListener('pointermove',e=>{if(input.active&&e.pointerId===input.id){e.preventDefault();moveStick(e);}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>ui.stickBase.addEventListener(type,e=>{if(input.active&&(input.id===null||e.pointerId===input.id))resetStick();}));
+
+  ui.play.addEventListener('click',()=>{setOverlay('start',false);if(sceneRef){sceneRef.paused=false;sceneRef.updateObjective();}showToast('Welcome to Skyward City. Find the left seal.');});
+  ui.echo.addEventListener('click',()=>{if(sceneRef)sceneRef.startRecording();});
+  ui.pauseBtn.addEventListener('click',()=>{if(sceneRef)sceneRef.togglePause();});
+  ui.resume.addEventListener('click',()=>{if(sceneRef)sceneRef.togglePause(false);});
+  ui.restart.addEventListener('click',()=>{if(sceneRef)sceneRef.resetPuzzle();});
+  ui.playAgain.addEventListener('click',()=>{if(sceneRef)sceneRef.resetPuzzle();});
+  ui.closeWin.addEventListener('click',()=>{setOverlay('win',false);if(sceneRef){sceneRef.won=false;sceneRef.paused=false;}});
+  ui.helpBtn.addEventListener('click',()=>{if(sceneRef&&!sceneRef.paused)sceneRef.togglePause(true);setOverlay('help',true);});
+  ui.closeHelp.addEventListener('click',()=>{setOverlay('help',false);if(sceneRef&&$('startOverlay').classList.contains('hide'))sceneRef.togglePause(false);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&sceneRef&&!sceneRef.paused)sceneRef.togglePause(true);});
+  window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(!sceneRef||!$('startOverlay').classList.contains('hide'))return;const k=e.key.toLowerCase();if(k==='r'&&!e.repeat)sceneRef.startRecording();if(k==='e'&&!e.repeat&&sceneRef.recording)sceneRef.finishRecording();if((k==='escape'||k==='p')&&!e.repeat)sceneRef.togglePause();},{passive:false});
+  const engineScript=document.createElement('script');
+  engineScript.src='https://cdn.jsdelivr.net/npm/phaser'+String.fromCharCode(64)+'4.3.0/dist/phaser.min.js';
+  engineScript.onload=launchGame;
+  engineScript.onerror=()=>{
+    const fallback=document.createElement('script');
+    fallback.src='https://cdnjs.cloudflare.com/ajax/libs/phaser/4.3.0/phaser.min.js';
+    fallback.onload=launchGame;
+    fallback.onerror=()=>{$('gameMount').innerHTML='<div style="padding:30px;color:#fff;text-align:center">Game engine could not load. Check your internet connection, then refresh.</div>';};
+    document.head.appendChild(fallback);
+  };
+  document.head.appendChild(engineScript);
+})();
+</script>
+</body>
+</html>
